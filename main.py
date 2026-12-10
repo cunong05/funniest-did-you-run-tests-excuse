@@ -14,6 +14,9 @@ ENTRY = (
 
 
 def main() -> None:
+    if not ENTRY.strip():
+        # Never write a blank entry: a missing excuse is worse than no excuse.
+        raise ValueError("ENTRY must not be empty")
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(output_dir, exist_ok=True)
     path = os.path.join(output_dir, "entry.txt")
